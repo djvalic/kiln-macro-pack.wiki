@@ -18,22 +18,27 @@ cool, Move & park and Maintenance.
 
 ## Mainsail
 
-The pack adds one Mainsail group per pack group, unless you already have a
-group with that name (then it leaves yours alone and skips its own).
+The pack does the same in Mainsail, so both show the same list. From
+Kiln OS v1.0.2, Kiln OS gives Mainsail the same groups as Fluidd's
+categories; the pack puts its macros into those and adds Heat & cool,
+Move & park and Maintenance, just as in Fluidd.
 
-Mainsail has two macro modes:
+- A macro that is already in a group (or hidden) stays where it is.
+- A group of its own isn't made when you already have a group with that
+  name, or when all its macros are placed already.
+- Buttons that move or heat are hidden while a print runs or is paused
+  (Mainsail can't grey them out).
+- Mainsail shows the macro's name on the button, not Fluidd's short
+  label, and sorts the groups by name.
 
-- **Simple** (Kiln OS's default): one Macros panel with every macro in it.
-  The pack's macros are in that list.
-- **Expert**: one panel per group. This is where the pack's groups show.
-  To switch: **Settings > Macros**, then set **Management** to **Expert**.
+On Kiln OS v1.0.1 and older, Mainsail has no Kiln OS groups: the pack
+makes all its groups itself.
 
-The pack never switches the mode for you. Note that in expert mode
-Mainsail only shows macros that are in a group, so Kiln OS's own macros
-that the pack doesn't group don't appear on the dashboard there.
-
-In Mainsail's groups, the buttons that move or heat are hidden while a
-print runs or is paused.
+Mainsail has two macro modes: **Simple**, one Macros panel with every
+macro in it, and **Expert**, one panel per group. Kiln OS v1.0.2 and
+newer start Mainsail in expert mode; on older versions switch it in
+**Settings > Macros**, **Management**: **Expert**. The pack never switches
+the mode for you.
 
 ## Your own changes
 
