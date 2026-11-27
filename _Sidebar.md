@@ -8,6 +8,7 @@
 - [Calibration](Calibration)
 - [Maintenance](Maintenance)
 - [During Print](During-Print)
+- [Camera](Camera)
 - [Fluidd and Mainsail](Fluidd-and-Mainsail)
 - [Safety](Safety)
 - [FAQ](FAQ)
