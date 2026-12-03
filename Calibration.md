@@ -22,6 +22,7 @@ The other buttons here are Kiln OS's own, grouped by the pack.
 | `KILN_SHAPER_TUNE` | Input shaper | off |
 | `SETUP_WIZARD` | Setup wizard | off |
 | `AUTO_FULL_BED_LEVEL` | Full bed mesh | off |
+| `KILN_Z_MODE` | Z before print | on |
 | `BED_LEVEL_SCREWS_TUNE` | Bed screws | off |
 | `LOAD_CELL_TARE` | Tare load cell | off |
 | `IFS_TUNE_RUN` | Tune IFS swaps | off |
@@ -72,6 +73,10 @@ Fluidd button: **Setup wizard**. Kiln OS: run the setup wizard again on the touc
 #### `AUTO_FULL_BED_LEVEL`
 
 Fluidd button: **Full bed mesh**. Kiln OS: full bed mesh at 60/140 C, then save.
+
+#### `KILN_Z_MODE`
+
+Fluidd button: **Z before print**. Kiln OS 1.2: Z check before each print, MODE=mesh|auto|stock.
 
 #### `BED_LEVEL_SCREWS_TUNE`
 
