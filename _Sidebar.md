@@ -7,6 +7,7 @@
 - [Move and Park](Move-and-Park)
 - [Calibration](Calibration)
 - [Maintenance](Maintenance)
+- [Plugins](Plugins)
 - [During Print](During-Print)
 - [Camera](Camera)
 - [Fluidd and Mainsail](Fluidd-and-Mainsail)

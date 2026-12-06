@@ -8,7 +8,9 @@ each one.
 Anything that moves the toolhead, heats or changes the machine refuses
 while a print is running or paused, before it sends a single command:
 preheat, purge, park, the IFS load, eject, pre-feed and find, the PID and
-shaper tunes, the bed soak calibration and the nozzle size.
+shaper tunes, the bed soak calibration, the nozzle size, restarting or
+switching off the printer, and installing, updating, enabling, disabling
+or removing a plugin from the plugins menu.
 
 What stays allowed during a print: the light, light auto, the speaker,
 the bed soak on/off switch, a slot's material, auto-refill and the tool map
@@ -32,7 +34,7 @@ whole numbers from 1 to 4.
 ## Asking first
 
 Some macros ask in a dialog before they start, because they take a long
-time, restart Klipper or stop a print:
+time, restart Klipper or the printer, or stop a print:
 
 | Macro | Why it asks |
 |---|---|
@@ -42,6 +44,9 @@ time, restart Klipper or stop a print:
 | `KILN_NOZZLE_SIZE` | restarts Klipper |
 | `KILN_RESUME_INTERRUPTED` | continues a print, so check the bed first |
 | `KILN_CLEAR_INTERRUPTED` | can't be undone |
+| `KILN_REBOOT` | restarts the printer |
+| `KILN_SHUTDOWN` | switches the printer off |
+| `KILN_PLUGINS` | install, update, enable, disable, remove: Klipper restarts; a plugin with root scripts asks twice before it is switched on |
 | `KILN_COOLDOWN` | only during a print: the print can't go on cold |
 
 The dialog's button sends the same macro with `CONFIRM=1`. From the

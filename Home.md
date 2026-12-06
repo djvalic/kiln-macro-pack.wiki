@@ -3,9 +3,10 @@
 The macro pack is a Kiln OS plugin for the Flashforge AD5X. It gives
 Fluidd and Mainsail one-click buttons for everyday jobs: the chamber light,
 preheating, cooling down, purging, parking, the IFS, calibration, the
-camera and a few settings that used to need the touch screen or the console.
+camera, a plugins menu and a few settings that used to need the touch
+screen or the console.
 
-It adds 30 macros of its own (all starting with `KILN_`) and puts them,
+It adds 33 macros of its own (all starting with `KILN_`) and puts them,
 together with the useful macros Kiln OS already has, into groups in the
 macro panels. Every one of them checks what you give it and refuses what
 could hurt the printer: see [Safety](Safety).
@@ -22,6 +23,7 @@ You need Kiln OS v1.0.1 or newer (plugin API 1.12).
 | Move & park | [Move and Park](Move-and-Park) |
 | Calibration | [Calibration](Calibration) |
 | Maintenance | [Maintenance](Maintenance) |
+| Plugins | [Plugins](Plugins) |
 | During print | [During Print](During-Print) |
 | Camera | [Camera](Camera) |
 
@@ -42,7 +44,8 @@ panel at once. Mainsail shows them in its expert mode: see
 [Fluidd and Mainsail](Fluidd-and-Mainsail).
 
 Updates come through Fluidd's or Mainsail's update screen, like Kiln OS's
-other plugins.
+other plugins, or through the pack's own [plugins menu](Plugins)
+(`KILN_PLUGINS`).
 
 ## Remove it cleanly
 

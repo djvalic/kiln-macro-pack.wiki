@@ -1,7 +1,7 @@
 # Maintenance
 
-The nozzle size, the purge box spot, the sensor readings, and a few
-system switches.
+The nozzle size, the purge box spot, the sensor readings, a few system
+switches, and restarting or switching off the printer.
 
 After you change the nozzle size, run the PID tune and check the Z offset:
 a different nozzle changes both.
@@ -19,6 +19,8 @@ a different nozzle changes both.
 | `CONFIG_BACKUPS_SHOW` | Update backups | on |
 | `KILN_WEBUI` | Web interface | on |
 | `KILN_MEMORY_MODE` | Extended memory | on |
+| `KILN_REBOOT` | Restart printer | off |
+| `KILN_SHUTDOWN` | Switch printer off | off |
 | `KILN_MACRO_PACK_UI` | Macro pack groups | on |
 
 #### `KILN_NOZZLE_SIZE`
@@ -63,6 +65,38 @@ Fluidd button: **Web interface**. Kiln OS: Fluidd or Mainsail on port 80, NAME=.
 #### `KILN_MEMORY_MODE`
 
 Fluidd button: **Extended memory**. Kiln OS: 512 MiB printers, ENABLE=0|1.
+
+#### `KILN_REBOOT`
+
+Fluidd button: **Restart printer**. Restart the printer (not during a print; asks first).
+
+From `plugin.cfg`:
+
+> KILN_REBOOT / KILN_SHUTDOWN: restart or switch off the printer through Moonraker's reboot_machine and shutdown_machine remote methods, the same path as Fluidd's power menu (Kiln OS's update agent does it). Not during a print; asks first. Kiln OS can still refuse (start-up not finished, the recovery OS being written): that goes to moonraker.log, not the console.
+
+Parameters: `CONFIRM`
+
+Example: `KILN_REBOOT`
+
+During a print: refused, and off in the macro panels.
+
+Messages it stops with (`...` is filled in):
+
+- `not during a print`
+
+#### `KILN_SHUTDOWN`
+
+Fluidd button: **Switch printer off**. Switch the printer off (not during a print; asks first).
+
+Parameters: `CONFIRM`
+
+Example: `KILN_SHUTDOWN`
+
+During a print: refused, and off in the macro panels.
+
+Messages it stops with (`...` is filled in):
+
+- `not during a print`
 
 #### `KILN_MACRO_PACK_UI`
 
