@@ -27,7 +27,7 @@ Fluidd button: **Purge**. Purge LENGTH= mm (30) into the purge box and wipe; TEM
 
 From `plugin.cfg`:
 
-> KILN_PURGE [LENGTH=1-150] [TEMP=]: into the purge box, heat, push LENGTH mm (30) out, wipe on the box edge. TEMP: as given, else the loaded slot's, else the nozzle's target if it is hot enough to extrude, else 220. The nozzle stays hot afterwards (KILN_COOLDOWN, or the heater idle timeout).
+> KILN_PURGE [LENGTH=1-150] [TEMP=]: into the purge box, heat, push LENGTH mm (30) out, wipe on the box edge, back into the box. TEMP: as given, else the loaded slot's, else the nozzle's target if it is hot enough to extrude, else 220. The nozzle stays hot afterwards (KILN_COOLDOWN, or the heater idle timeout), over the box, so what oozes falls into it and not onto the bed. KILN_PARK leaves the box first.
 
 Parameters: `LENGTH`, `TEMP`
 
@@ -204,7 +204,7 @@ Fluidd button: **Find the toolhead's slot**. Find which slot the filament in the
 
 From `plugin.cfg`:
 
-> KILN_IFS_FIND_SLOT [SLOT=1-4]: filament in the toolhead that Kiln doesn't know the slot of (loaded before the install): finds it and unloads it. SLOT= when you know it.
+> KILN_IFS_FIND_SLOT [SLOT=1-4]: filament in the toolhead that Kiln doesn't know the slot of (loaded before the install): finds it and unloads it. SLOT= when you know it: recorded as that slot and unloaded (Kiln's IFS_FIND_HEAD_SLOT SLOT= alone only records it), or, with a strand left in the tube above the toolhead sensor, pulled back from there.
 
 Parameters: `SLOT`
 
