@@ -69,10 +69,10 @@ Fluidd button: **Plugins**. Plugins menu: installed plugins, updates, install mo
 
 From `plugin.cfg`:
 
-> KILN_PLUGINS [PLUGIN=name] [PAGE=install]: Kiln OS's plugins in a dialog (the menu zMod has), from printer.ad5x_plugins:
+> KILN_PLUGINS [PLUGIN=name] [PAGE=install]: Kiln OS's plugins in a dialog (the menu zMod has), from printer.kiln_plugins (plugin API 1.20), or printer.ad5x_plugins on an older Kiln OS (the same object on the AD5X):
 > - no parameter: one button per installed plugin (version, on or off, update, needs a newer Kiln OS, root, community), Install more, Check for updates (UPDATE_PLUGIN_CATALOG) and Close;
 > - PLUGIN=: its page, with Update (only when there is one), Enable or Disable, Remove (installed from the plugin list only), Back;
-> - PAGE=install: the plugin list's plugins not installed that this Kiln OS can run, each with Install (INSTALL_PLUGIN ENABLE=1).
+> - PAGE=install: the plugin list's plugins not installed that this Kiln OS can run, each with Install (INSTALL_PLUGIN ENABLE=1). On every printer, the AD5X too, a plugin whose devices list names neither "*" nor one of this printer's compatible names (device.compatible; the AD5X when the status has no device) is left out and counted as for other printers, and ACTION=install refuses it. Plugins without a devices list, and plugins installed already, show as before.
 >
 > The buttons send KILN_PLUGINS ACTION=install|update|enable|disable|remove PLUGIN=: each asks first, then closes the dialog and runs Kiln's command (CONFIRM=1); its answer comes in the console. Klipper restarts after an install, enable, disable, remove, or update of a plugin that is on. Viewing works any time; the changes are refused during a print.
 >
@@ -80,9 +80,15 @@ From `plugin.cfg`:
 >
 > Updates (available.<name>.update) and Check for updates need plugin API 1.17 (Kiln OS 1.2); on an older Kiln OS the menu works without them.
 >
-> Text from plugin.json and the plugin list is cleaned for the dialog's lines: | " \ ; * and the hash sign replaced or dropped. Text longer than its room is cut at the last space before it, with "..." added. Buttons hold about 40 capitals in Fluidd's 450 px dialog: a main page button is at most 36 characters: the version and on or off always, then the marks in this order while they fit (missing, update, needs a newer OS, root, community; the plugin's page shows them all), then the title without its bracketed part, cut further if needed. The Install page's buttons say only Install (the text line above names the plugin).
+> Which printers (plugin API 1.22, its device.ad5x false: a printer other than the AD5X; apart from the devices list on the Install page, nothing of this shows on the AD5X, where every plugin runs as before):
+> - a plugin's page says whether it is made for this printer (group: fits, addable: needs extra hardware, other), and why it doesn't run here (blocked); the main page marks it blocked, or confirm;
+> - a plugin that needs its owner's confirmation (confirm, not confirmed) asks with Kiln's warning, and its Enable anyway button sends ENABLE_PLUGIN FORCE=1; switched on already but skipped, its page has Run on this printer for the same;
+> - blocked for missing hardware (FORCE=1 can't help): no Enable;
+> - Install more offers only the list's plugins that fit; those needing extra hardware are named with what they need, the others counted. An install of a plugin that doesn't say which printers it is for asks with the same warning and sends INSTALL_PLUGIN FORCE=1.
+>
+> Text from plugin.json and the plugin list is cleaned for the dialog's lines: | " \ ; * and the hash sign replaced or dropped. Text longer than its room is cut at the last space before it, with "..." added. Buttons hold about 40 capitals in Fluidd's 450 px dialog: a main page button is at most 36 characters: the version and on or off always, then the marks in this order while they fit (missing, update, needs a newer OS, blocked or confirm, root, community; the plugin's page shows them all), then the title without its bracketed part, cut further if needed. The Install page's buttons say only Install (the text line above names the plugin).
 
-Parameters: `PLUGIN`, `PAGE`, `ACTION`, `CONFIRM`, `ROOT`
+Parameters: `PLUGIN`, `PAGE`, `ACTION`, `CONFIRM`, `ROOT`, `FORCE`
 
 Example: `KILN_PLUGINS PAGE=install`
 
@@ -99,9 +105,11 @@ Messages it stops with (`...` is filled in):
 - `... is not in the plugin list`
 - `... is installed already`
 - `... needs plugin API ...; this Kiln OS has ...`
+- `... is not for this printer: ...`
 - `... is not on`
 - `no plugin ... installed`
 - `... is on already`
+- `... doesn't run on this printer: ...`
 - `... comes with Kiln OS: it can only be switched off`
 
 <!-- end of generated part -->

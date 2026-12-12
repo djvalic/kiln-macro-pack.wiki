@@ -10,6 +10,7 @@
 - [Plugins](Plugins)
 - [During Print](During-Print)
 - [Camera](Camera)
+- [Test Features](Test-Features)
 - [Fluidd and Mainsail](Fluidd-and-Mainsail)
 - [Safety](Safety)
 - [FAQ](FAQ)

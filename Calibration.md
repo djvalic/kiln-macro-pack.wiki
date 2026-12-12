@@ -35,7 +35,7 @@ Fluidd button: **PID tune**. PID tune HEATERS=extruder, bed or both (default); a
 
 From `plugin.cfg`:
 
-> KILN_PID_TUNE [HEATERS=extruder|bed|both]: the setup wizard's PID step from the console (nozzle at 220 C with the part fan, bed at 60 C). Asks first. The results wait for SAVE_CONFIG (Fluidd and Mainsail show a Save button), which puts them in ad5x-tuning.cfg and restarts Klipper.
+> KILN_PID_TUNE [HEATERS=extruder|bed|both]: the setup wizard's PID step from the console (nozzle at 220 C with the part fan, bed at 60 C). Asks first. The results wait for SAVE_CONFIG (Fluidd and Mainsail show a Save button), which puts them in ad5x-tuning.cfg and restarts Klipper. Without a heated bed the default is extruder, and bed or both is an error.
 
 Parameters: `HEATERS`, `CONFIRM`
 
@@ -46,6 +46,7 @@ During a print: refused, and off in the macro panels.
 Messages it stops with (`...` is filled in):
 
 - `HEATERS=extruder, bed or both`
+- `HEATERS=...: this printer has no heated bed (HEATERS=extruder)`
 - `not during a print`
 
 #### `KILN_SHAPER_TUNE`

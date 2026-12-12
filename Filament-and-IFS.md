@@ -37,6 +37,7 @@ During a print: refused, and off in the macro panels.
 
 Messages it stops with (`...` is filled in):
 
+- `this printer has no extruder (...)`
 - `not during a print (in a pause, M600 and RESUME handle the purge box)`
 - `LENGTH=... is not 1 to 150 (mm)`
 - `TEMP=... is not a nozzle temperature to extrude at (... to ...)`

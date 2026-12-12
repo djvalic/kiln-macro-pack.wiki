@@ -37,6 +37,8 @@ From `plugin.cfg`:
 > - else the slot (SLOT=, or the loaded one): its temperature and, with Kiln OS 1.12's spool details, its bed temperature; then the table for the slot's material.
 >
 > Change the table in local.cfg (a [gcode_macro KILN_PREHEAT] section with variable_nozzle / variable_bed).
+>
+> The nozzle is the active extruder's. A printer without a heated bed heats the nozzle only (BED= other than 0 is an error there).
 
 Parameters: `SLOT`, `MATERIAL`, `NOZZLE`, `BED`, `WAIT`
 
@@ -46,10 +48,12 @@ During a print: refused, and off in the macro panels.
 
 Messages it stops with (`...` is filled in):
 
+- `this printer has no extruder (...)`
 - `not during a print (the print sets its own temperatures)`
 - `SLOT=... is not a slot (1 to 4)`
 - `MATERIAL=... is not one of ...`
 - `no nozzle temperature: give MATERIAL= or NOZZLE= (or set the slot's material)`
+- `BED=...: this printer has no heated bed`
 - `no bed temperature: give MATERIAL= or BED=`
 - `NOZZLE=... is not a nozzle temperature (0 to ...)`
 - `BED=... is not a bed temperature (0 to ...)`
@@ -103,6 +107,7 @@ During a print: refused, and off in the macro panels.
 Messages it stops with (`...` is filled in):
 
 - `not during a print`
+- `this printer has no heated bed`
 - `BED=... is not 40 to 110`
 
 #### `HEATER_IDLE_TIMEOUT`
